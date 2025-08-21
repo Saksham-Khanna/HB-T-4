@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Div Example</title>
+  <style>
+    #container {
+      margin-top: 20px;
+      padding: 10px;
+      border: 2px dashed gray;
+      min-height: 100px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Dynamic Div Creator</h2>
+  <button onclick="createDiv(150, 100, 'Box Added')">Add Div</button>
+
+  <div id="container"></div>
+
+  <script>
+    function createDiv(width, height, text) {
+      let newDiv = document.createElement("div");
+      newDiv.style.width = width + "px";
+      newDiv.style.height = height + "px";
+      newDiv.style.border = "1px solid black";
+      newDiv.style.margin = "5px";
+      newDiv.style.display = "flex";
+      newDiv.style.alignItems = "center";
+      newDiv.style.justifyContent = "center";
+      newDiv.textContent = text;
+      document.getElementById("container").appendChild(newDiv);
+    }
+  </script>
+</body>
+</html>

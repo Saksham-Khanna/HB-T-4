@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Text Styling </title>
+</head>
+<body>
+  <div class='text-here' id='text-container'>This is some example text</div>
+
+  <input type="text" id="colorbox" placeholder="Enter a color (e.g. red)">
+  <button id="colorchange">Change Colour</button>
+
+  <br><br>
+
+  <input type="range" id="fontsize" min="10" max="100" value="55">
+  <br><br>
+
+  <button id="italic" class="stylebt">Italics</button>
+  <button id="underline" class="stylebt">Underline</button>
+  <button id="bold" class="stylebt">Bold</button>
+
+  <br><br>
+
+  <select id="list">
+    <option value="serif">Serif</option>
+    <option value="sans-serif">Sans-Serif</option>
+    <option value="monospace">Monospace</option>
+    <option value="cursive">Cursive</option>
+    <option value="fantasy">Fantasy</option>
+  </select>
+
+  <br><br>
+
+  <button id="getstyle">Get CSS</button>
+  <br><br>
+  <p id="css-props"></p>
+
+  <script>
+    const text = document.getElementById("text-container");
+
+    document.getElementById("colorchange").addEventListener("click", () => {
+      let color = document.getElementById("colorbox").value;
+      text.style.color = color;
+    });
+
+    document.getElementById("fontsize").addEventListener("input", (e) => {
+      text.style.fontSize = e.target.value + "px";
+    });
+
+    document.getElementById("italic").addEventListener("click", () => {
+      text.style.fontStyle = text.style.fontStyle === "italic" ? "normal" : "italic";
+    });
+
+    document.getElementById("underline").addEventListener("click", () => {
+      text.style.textDecoration = text.style.textDecoration === "underline" ? "none" : "underline";
+    });
+
+    document.getElementById("bold").addEventListener("click", () => {
+      text.style.fontWeight = text.style.fontWeight === "bold" ? "normal" : "bold";
+    });
+
+    document.getElementById("list").addEventListener("change", (e) => {
+      text.style.fontFamily = e.target.value;
+    });
+
+    document.getElementById("getstyle").addEventListener("click", () => {
+      let styles = "";
+
+      if (text.style.color) styles += "color: " + text.style.color + "; ";
+      if (text.style.fontSize) styles += "font-size: " + text.style.fontSize + "; ";
+      if (text.style.fontFamily) styles += "font-family: " + text.style.fontFamily + "; ";
+      if (text.style.textDecoration === "underline") styles += "text-decoration: underline; ";
+      if (text.style.fontStyle === "italic") styles += "font-style: italic; ";
+      if (text.style.fontWeight === "bold") styles += "font-weight: bold; ";
+
+      document.getElementById("css-props").textContent = styles.trim();
+    });
+  </script>
+</body>
+</html>

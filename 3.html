@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toggle Paragraph</title>
+</head>
+<body>
+  <h1>H1 Heading created in html</h1>
+  <br />
+  <p id="Discard-paragraph">Discard paragraph.</p>
+  <br />
+  <button onclick="toggleVisibility()">Toggle Button</button>
+
+  <script>
+    function toggleVisibility() {
+      let para = document.getElementById("Discard-paragraph");
+      if (para.style.display === "none") {
+        para.style.display = "block";
+      } else {
+        para.style.display = "none";
+      }
+    }
+  </script>
+</body>
+</html>
